@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template Editor - Customize Your Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        .editor-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .editor-header {
+            background: linear-gradient(135deg, #4285fa 0%, #34a853 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .editor-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .editor-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .editor-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            min-height: 600px;
+        }
+        
+        .editor-sidebar {
+            background: #f8f9fa;
+            padding: 30px;
+            border-right: 1px solid #e9ecef;
+        }
+        
+        .editor-main {
+            padding: 30px;
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+        }
+        
+        .form-section h3 {
+            color: #4285fa;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #4285fa;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .preview-section {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .preview-section h3 {
+            color: #4285fa;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            z-index: 1000;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+        
+        .template-info {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .template-info h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .template-info p {
+            color: #6c757d;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .editor-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .editor-sidebar {
+                border-right: none;
+                border-bottom: 1px solid #e9ecef;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="editor-container">
+            <div class="editor-header">
+                <h1>Template Editor</h1>
+                <p>Customize your portfolio template with your personal information</p>
+            </div>
+            
+            <div class="editor-content">
+                <div class="editor-sidebar">
+                    <div class="template-info">
+                        <h4>Template Information</h4>
+                        <p>This editor allows you to customize your portfolio template with your personal information, experience, and skills. All changes will be saved locally and can be downloaded as a complete PDF file.</p>
+                    </div>
+                    
+                    <form id="templateForm">
+                        <div class="form-section">
+                            <h3>Personal Information</h3>
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName" placeholder="Enter your full name">
+                            </div>
+                            <div class="form-group">
+                                <label for="title">Professional Title</label>
+                                <input type="text" id="title" placeholder="e.g., Software Engineer, Doctor">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" placeholder="your.email@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone</label>
+                                <input type="tel" id="phone" placeholder="+1 (555) 123-4567">
+                            </div>
+                            <div class="form-group">
+                                <label for="location">Location</label>
+                                <input type="text" id="location" placeholder="City, State">
+                            </div>
+                            <div class="form-group">
+                                <label for="linkedin">LinkedIn Profile</label>
+                                <input type="url" id="linkedin" placeholder="linkedin.com/in/yourprofile">
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3>Professional Summary</h3>
+                            <div class="form-group">
+                                <label for="summary">Summary</label>
+                                <textarea id="summary" placeholder="Write a brief professional summary about your experience and expertise..."></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3>Skills & Expertise</h3>
+                            <div class="form-group">
+                                <label for="skills">Skills (comma separated)</label>
+                                <textarea id="skills" placeholder="e.g., React.js, Node.js, Python, AWS"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3>Experience</h3>
+                            <div class="form-group">
+                                <label for="experience">Work Experience</label>
+                                <textarea id="experience" placeholder="Describe your work experience, roles, and achievements..."></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3>Education</h3>
+                            <div class="form-group">
+                                <label for="education">Education & Training</label>
+                                <textarea id="education" placeholder="List your educational background, degrees, and certifications..."></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button type="button" class="btn-secondary" onclick="goBack()">← Back</button>
+                            <button type="button" class="btn-success" onclick="generatePDF()">Generate PDF</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="editor-main">
+                    <div class="preview-section">
+                        <h3>Template Preview</h3>
+                        <div id="templatePreview">
+                            <p style="text-align: center; color: #6c757d; padding: 40px;">
+                                Fill out the form on the left to see a preview of your customized template here.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Get template type from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const templateType = urlParams.get('template') || 'engineer-modern';
+        
+        // Update page title based on template type
+        document.title = `Template Editor - ${templateType.replace('-', ' ').replace(/\b\w/g, l => l.toUpperCase())}`;
+        
+        // Form elements
+        const form = document.getElementById('templateForm');
+        const preview = document.getElementById('templatePreview');
+        
+        // Add event listeners to form inputs for real-time preview
+        const inputs = form.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('input', updatePreview);
+        });
+        
+        // Back button function
+        function goBack() {
+            try {
+                if (window.history.length > 1) {
+                    window.history.back();
+                } else {
+                    // Fallback: go to templates page
+                    window.location.href = 'templates.html';
+                }
+            } catch (error) {
+                console.error('Error going back:', error);
+                // Fallback: go to templates page
+                window.location.href = 'templates.html';
+            }
+        }
+        
+        // Add keyboard shortcut for back button (Escape key)
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                goBack();
+            }
+        });
+        
+        function updatePreview() {
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData);
+            
+            // Generate preview HTML based on template type
+            let previewHTML = generatePreviewHTML(data, templateType);
+            preview.innerHTML = previewHTML;
+        }
+        
+        function generatePreviewHTML(data, templateType) {
+            // Basic preview structure
+            return `
+                <div style="font-family: 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto;">
+                    <div style="background: linear-gradient(135deg, #4285fa 0%, #34a853 100%); color: white; padding: 30px; border-radius: 10px; text-align: center; margin-bottom: 20px;">
+                        <h2 style="margin: 0 0 10px 0;">${data.fullName || 'Your Name'}</h2>
+                        <p style="margin: 0; opacity: 0.9;">${data.title || 'Professional Title'}</p>
+                    </div>
+                    
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                        <h3 style="color: #4285fa; margin-bottom: 15px;">Contact Information</h3>
+                        <p><strong>Email:</strong> ${data.email || 'your.email@example.com'}</p>
+                        <p><strong>Phone:</strong> ${data.phone || '+1 (555) 123-4567'}</p>
+                        <p><strong>Location:</strong> ${data.location || 'City, State'}</p>
+                        <p><strong>LinkedIn:</strong> ${data.linkedin || 'linkedin.com/in/yourprofile'}</p>
+                    </div>
+                    
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                        <h3 style="color: #4285fa; margin-bottom: 15px;">Professional Summary</h3>
+                        <p>${data.summary || 'Your professional summary will appear here...'}</p>
+                    </div>
+                    
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                        <h3 style="color: #4285fa; margin-bottom: 15px;">Skills</h3>
+                        <p>${data.skills || 'Your skills will appear here...'}</p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function generatePDF() {
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData);
+            
+            // Create a temporary div for PDF generation
+            const tempDiv = document.createElement('div');
+            tempDiv.style.position = 'absolute';
+            tempDiv.style.left = '-9999px';
+            tempDiv.style.top = '0';
+            tempDiv.style.width = '800px';
+            tempDiv.style.padding = '40px';
+            tempDiv.style.backgroundColor = 'white';
+            tempDiv.style.fontFamily = 'Arial, sans-serif';
+            tempDiv.style.fontSize = '12px';
+            tempDiv.style.lineHeight = '1.6';
+            
+            // Generate the content for PDF
+            tempDiv.innerHTML = generatePDFContent(data, templateType);
+            document.body.appendChild(tempDiv);
+            
+            // Use html2canvas to capture the content
+            html2canvas(tempDiv, {
+                scale: 2,
+                useCORS: true,
+                allowTaint: true,
+                backgroundColor: '#ffffff'
+            }).then(canvas => {
+                const imgData = canvas.toDataURL('image/png');
+                
+                // Calculate PDF dimensions
+                const imgWidth = 210; // A4 width in mm
+                const pageHeight = 295; // A4 height in mm
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                let heightLeft = imgHeight;
+                
+                // Initialize jsPDF
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                let position = 0;
+                
+                // Add first page
+                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                heightLeft -= pageHeight;
+                
+                // Add additional pages if content is longer than one page
+                while (heightLeft >= 0) {
+                    position = heightLeft - imgHeight;
+                    pdf.addPage();
+                    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                    heightLeft -= pageHeight;
+                }
+                
+                // Download the PDF
+                const fileName = `${templateType}-${data.fullName || 'portfolio'}.pdf`;
+                pdf.save(fileName);
+                
+                // Clean up
+                document.body.removeChild(tempDiv);
+                
+                alert('PDF generated successfully! Your customized portfolio has been downloaded.');
+            }).catch(error => {
+                console.error('Error generating PDF:', error);
+                alert('Error generating PDF. Please try again.');
+                document.body.removeChild(tempDiv);
+            });
+        }
+        
+        function generatePDFContent(data, templateType) {
+            // Generate content specifically formatted for PDF
+            const currentDate = new Date().toLocaleDateString();
+            
+            return `
+                <div style="font-family: Arial, sans-serif; max-width: 100%; margin: 0; padding: 0;">
+                    <!-- Header Section -->
+                    <div style="background: #2c3e50; color: white; padding: 30px; text-align: center; margin-bottom: 30px;">
+                        <h1 style="margin: 0 0 10px 0; font-size: 28px; font-weight: bold;">${data.fullName || 'Your Name'}</h1>
+                        <h2 style="margin: 0; font-size: 18px; font-weight: normal; opacity: 0.9;">${data.title || 'Professional Title'}</h2>
+                    </div>
+                    
+                    <!-- Contact Information -->
+                    <div style="margin-bottom: 25px;">
+                        <h3 style="color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 5px; margin-bottom: 15px; font-size: 16px;">CONTACT INFORMATION</h3>
+                        <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                            <div style="flex: 1; min-width: 200px;">
+                                <p style="margin: 5px 0;"><strong>Email:</strong> ${data.email || 'your.email@example.com'}</p>
+                                <p style="margin: 5px 0;"><strong>Phone:</strong> ${data.phone || '+1 (555) 123-4567'}</p>
+                            </div>
+                            <div style="flex: 1; min-width: 200px;">
+                                <p style="margin: 5px 0;"><strong>Location:</strong> ${data.location || 'City, State'}</p>
+                                <p style="margin: 5px 0;"><strong>LinkedIn:</strong> ${data.linkedin || 'linkedin.com/in/yourprofile'}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Professional Summary -->
+                    <div style="margin-bottom: 25px;">
+                        <h3 style="color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 5px; margin-bottom: 15px; font-size: 16px;">PROFESSIONAL SUMMARY</h3>
+                        <p style="margin: 0; line-height: 1.6; text-align: justify;">${data.summary || 'Your professional summary will appear here...'}</p>
+                    </div>
+                    
+                    <!-- Skills -->
+                    <div style="margin-bottom: 25px;">
+                        <h3 style="color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 5px; margin-bottom: 15px; font-size: 16px;">SKILLS & EXPERTISE</h3>
+                        <p style="margin: 0; line-height: 1.6;">${data.skills || 'Your skills will appear here...'}</p>
+                    </div>
+                    
+                    <!-- Experience -->
+                    <div style="margin-bottom: 25px;">
+                        <h3 style="color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 5px; margin-bottom: 15px; font-size: 16px;">WORK EXPERIENCE</h3>
+                        <p style="margin: 0; line-height: 1.6; text-align: justify;">${data.experience || 'Your work experience will appear here...'}</p>
+                    </div>
+                    
+                    <!-- Education -->
+                    <div style="margin-bottom: 25px;">
+                        <h3 style="color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 5px; margin-bottom: 15px; font-size: 16px;">EDUCATION & TRAINING</h3>
+                        <p style="margin: 0; line-height: 1.6;">${data.education || 'Your educational background will appear here...'}</p>
+                    </div>
+                    
+                    <!-- Footer -->
+                    <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #ecf0f1; text-align: center; color: #7f8c8d; font-size: 10px;">
+                        <p style="margin: 0;">Generated on ${currentDate} | Portfolio Template</p>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

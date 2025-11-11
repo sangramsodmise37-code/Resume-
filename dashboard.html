@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Portfolio Templates</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <h1 id="welcomeMessage">Welcome</h1>
+                <p>Choose what you'd like to do today</p>
+            </div>
+            
+            <div class="dashboard-actions">
+                <button class="btn-primary btn-large" onclick="window.location.href='templates.html'">
+                    <span class="btn-icon">📋</span>
+                    View Portfolio Templates
+                </button>
+                
+                <button class="btn-primary btn-large" onclick="window.location.href='portfolio.html'">
+                    <span class="btn-icon">🚀</span>
+                    Live Portfolio Demo
+                </button>
+                
+                <button class="btn-secondary btn-large" onclick="logout()">
+                    <span class="btn-icon">🚪</span>
+                    Logout
+                </button>
+            </div>
+            
+            <div class="dashboard-info">
+                <div class="info-card">
+                    <h3>Quick Start</h3>
+                    <p>Browse through our professionally designed templates tailored for your field. Customize and create your portfolio in minutes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        // Check if user is logged in
+        window.addEventListener('load', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Update welcome message
+            const welcomeMessage = document.getElementById('welcomeMessage');
+            const profession = currentUser.profession.charAt(0).toUpperCase() + currentUser.profession.slice(1);
+            welcomeMessage.textContent = `Welcome, ${profession} ${currentUser.name}`;
+        });
+        
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

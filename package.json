@@ -1,0 +1,103 @@
+{
+  "name": "portfolio-template",
+  "version": "1.0.0",
+  "description": "A modern, responsive portfolio website template with customizable download feature",
+  "main": "portfolio.html",
+  "scripts": {
+    "start": "npx live-server --port=3000 --open=portfolio.html",
+    "dev": "npx live-server --port=3000 --open=portfolio.html --watch=.",
+    "build": "echo 'No build process required for static files'",
+    "test": "echo 'No tests configured'",
+    "preview": "npx live-server --port=3001 --open=portfolio.html --no-browser",
+    "format": "npx prettier --write *.html *.css *.js",
+    "lint:html": "npx htmlhint *.html",
+    "lint:css": "npx stylelint *.css",
+    "lint:js": "npx eslint *.js",
+    "optimize": "npx html-minifier --collapse-whitespace --remove-comments --input-dir . --output-dir dist --file-ext html",
+    "deploy:gh-pages": "npx gh-pages -d .",
+    "validate": "npm run lint:html && npm run lint:css && npm run lint:js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/portfolio-template.git"
+  },
+  "keywords": [
+    "portfolio",
+    "template",
+    "responsive",
+    "website",
+    "html",
+    "css",
+    "javascript",
+    "download",
+    "customizable",
+    "modern",
+    "professional",
+    "developer",
+    "designer",
+    "personal-website",
+    "landing-page",
+    "github-pages",
+    "netlify",
+    "vercel"
+  ],
+  "author": {
+    "name": "Your Name",
+    "email": "your.email@example.com",
+    "url": "https://github.com/yourusername"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/yourusername/portfolio-template/issues"
+  },
+  "homepage": "https://github.com/yourusername/portfolio-template#readme",
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "prettier": "^3.0.0",
+    "htmlhint": "^1.1.4",
+    "stylelint": "^15.10.0",
+    "stylelint-config-standard": "^34.0.0",
+    "eslint": "^8.45.0",
+    "html-minifier": "^4.0.0",
+    "gh-pages": "^6.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie <= 11"
+  ],
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "files": [
+    "portfolio.html",
+    "portfolio-style.css",
+    "portfolio-script.js",
+    "download-manager.js",
+    "download-styles.css",
+    "templates.html",
+    "dashboard.html",
+    "index.html",
+    "style.css",
+    "script.js",
+    "templates/",
+    "public/",
+    "assets/",
+    "README.md",
+    "LICENSE",
+    "CONTRIBUTING.md"
+  ],
+  "directories": {
+    "lib": "./",
+    "doc": "./docs"
+  },
+  "config": {
+    "port": 3000
+  },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/yourusername"
+  }
+}

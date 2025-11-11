@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Templates</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="templates-container">
+            <div class="templates-header">
+                <h1 id="templatesTitle">Portfolio Templates</h1>
+                <p id="templatesSubtitle">Choose the perfect template for your professional portfolio</p>
+                <button class="btn-secondary" onclick="window.location.href='dashboard.html'">
+                    ← Back to Dashboard
+                </button>
+            </div>
+            
+            <div id="templatesGrid" class="templates-grid">
+                <!-- Templates will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        // Check if user is logged in
+        window.addEventListener('load', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Update page title and subtitle
+            const profession = currentUser.profession.charAt(0).toUpperCase() + currentUser.profession.slice(1);
+            document.getElementById('templatesTitle').textContent = `${profession} Portfolio Templates`;
+            document.getElementById('templatesSubtitle').textContent = `Professional templates designed specifically for ${currentUser.profession}s`;
+            
+            // Load templates based on profession
+            loadTemplates(currentUser.profession);
+        });
+        
+        function loadTemplates(profession) {
+            const templatesGrid = document.getElementById('templatesGrid');
+            
+            if (profession === 'engineer') {
+                const engineerTemplates = [
+                    {
+                        id: 'engineer-1',
+                        title: 'Modern Tech Resume',
+                        description: 'Clean, professional template highlighting technical skills and projects',
+                        image: 'public/Modern Tech Resume.jpg',
+                        link: 'templates/engineer-modern.html'
+                    },
+                    {
+                        id: 'engineer-2',
+                        title: 'Project Portfolio',
+                        description: 'Showcase your technical projects with detailed case studies',
+                        image: 'public/Project Portfolio.png',
+                        link: 'templates/engineer-projects.html'
+                    },
+                    {
+                        id: 'engineer-3',
+                        title: 'Technical Skills Showcase',
+                        description: 'Highlight your technical expertise and certifications',
+                        image: 'public/Technical Skills Showcase.png',
+                        link: 'templates/engineer-skills.html'
+                    }
+                ];
+                
+                engineerTemplates.forEach(template => {
+                    templatesGrid.innerHTML += createTemplateCard(template);
+                });
+            } else if (profession === 'doctor') {
+                const doctorTemplates = [
+                    {
+                        id: 'doctor-1',
+                        title: 'Medical Professional Profile',
+                        description: 'Elegant template showcasing medical expertise and patient care',
+                        image: 'public/Medical Professional Profile.jpeg',
+                        link: 'templates/doctor-profile.html'
+                    },
+                    {
+                        id: 'doctor-2',
+                        title: 'Clinic Information',
+                        description: 'Professional template for medical practice and clinic details',
+                        image: 'public/Clinic Information.jpg',
+                        link: 'templates/doctor-clinic.html'
+                    },
+                    {
+                        id: 'doctor-3',
+                        title: 'Patient Care Portfolio',
+                        description: 'Showcase your medical expertise and patient testimonials',
+                        image: 'public/Patient Care Portfolio.jpg',
+                        link: 'templates/doctor-patient-care.html'
+                    }
+                ];
+                
+                doctorTemplates.forEach(template => {
+                    templatesGrid.innerHTML += createTemplateCard(template);
+                });
+            }
+        }
+        
+        function createTemplateCard(template) {
+            return `
+                <div class="template-card">
+                    <div class="template-image">
+                        <img src="${template.image}" alt="${template.title}" 
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                             onload="this.style.display='block'; this.nextElementSibling.style.display='none';">
+                        <div style="display: none; width: 100%; height: 100%; background: linear-gradient(135deg, #4285fa 0%, #34a853 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; border-radius: 8px 8px 0 0;">
+                            ${template.title}
+                        </div>
+                    </div>
+                    <div class="template-content">
+                        <h3>${template.title}</h3>
+                        <p>${template.description}</p>
+                        <button class="btn-primary" onclick="useTemplate('${template.link}')">
+                            Use Template
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function useTemplate(templateLink) {
+            window.open(templateLink, '_blank');
+        }
+    </script>
+</body>
+</html>

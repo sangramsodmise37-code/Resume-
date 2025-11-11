@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Templates - Get Started</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .welcome-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+        }
+        .welcome-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .welcome-content {
+            text-align: center;
+            max-width: 600px;
+            padding: 2rem;
+        }
+        .welcome-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out;
+        }
+        .welcome-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+        .welcome-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+        .btn-welcome {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-welcome.primary {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+        }
+        .btn-welcome.primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.4);
+        }
+        .btn-welcome.outline {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+        .btn-welcome.outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+            transform: translateY(-3px);
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .spinner {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 3px solid white;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- First-time visitor welcome overlay -->
+    <div id="welcomeOverlay" class="welcome-overlay">
+        <div class="welcome-content">
+            <div class="spinner"></div>
+            <h1>Welcome to Portfolio Builder!</h1>
+            <p>Create your professional portfolio in minutes with our easy-to-use templates and tools.</p>
+            <div class="welcome-buttons">
+                <button class="btn-welcome primary" onclick="startTour()">
+                    <span>🚀</span> Get Started
+                </button>
+                <button class="btn-welcome outline" onclick="skipToLogin()">
+                    <span>👋</span> I'm Returning
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h1>Portfolio Templates</h1>
+                <p>Create your professional portfolio in minutes</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Login</button>
+                <button class="tab-btn" data-tab="signup">Sign Up</button>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            
+            <!-- Signup Form -->
+            <form id="signupForm" class="auth-form">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="profession">Profession</label>
+                    <select id="profession" required>
+                        <option value="">Select your profession</option>
+                        <option value="engineer">Engineer</option>
+                        <option value="doctor">Doctor</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Sign Up</button>
+            </form>
+            
+            <div id="message" class="message"></div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        // First-time visitor detection
+        function checkFirstTimeVisitor() {
+            const hasVisited = localStorage.getItem('hasVisitedBefore');
+            const welcomeOverlay = document.getElementById('welcomeOverlay');
+            
+            if (!hasVisited) {
+                // First-time visitor
+                setTimeout(() => {
+                    welcomeOverlay.classList.add('show');
+                }, 500);
+            }
+        }
+        
+        function startTour() {
+            const welcomeOverlay = document.getElementById('welcomeOverlay');
+            welcomeOverlay.style.opacity = '0';
+            
+            setTimeout(() => {
+                localStorage.setItem('hasVisitedBefore', 'true');
+                window.location.href = 'get-started.html';
+            }, 300);
+        }
+        
+        function skipToLogin() {
+            const welcomeOverlay = document.getElementById('welcomeOverlay');
+            welcomeOverlay.classList.remove('show');
+            localStorage.setItem('hasVisitedBefore', 'true');
+        }
+        
+        // Auto-redirect returning users after 3 seconds if they don't interact
+        function autoRedirectReturningUser() {
+            const hasVisited = localStorage.getItem('hasVisitedBefore');
+            if (hasVisited) {
+                const urlParams = new URLSearchParams(window.location.search);
+                const skipWelcome = urlParams.get('skip');
+                
+                if (!skipWelcome) {
+                    setTimeout(() => {
+                        if (!document.getElementById('welcomeOverlay').classList.contains('show')) {
+                            // User is returning, show a quick message and stay on login page
+                            showReturnWelcome();
+                        }
+                    }, 1000);
+                }
+            }
+        }
+        
+        function showReturnWelcome() {
+            const welcomeDiv = document.createElement('div');
+            welcomeDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #667eea;
+                color: white;
+                padding: 15px 20px;
+                border-radius: 10px;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+                z-index: 10000;
+                animation: slideIn 0.5s ease;
+                font-weight: 500;
+            `;
+            welcomeDiv.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span>👋</span>
+                    <span>Welcome back! Ready to build your portfolio?</span>
+                    <button onclick="this.parentElement.parentElement.remove()" style="background: none; border: none; color: white; cursor: pointer; margin-left: 10px;">&times;</button>
+                </div>
+            `;
+            
+            document.body.appendChild(welcomeDiv);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (welcomeDiv.parentElement) {
+                    welcomeDiv.remove();
+                }
+            }, 5000);
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            checkFirstTimeVisitor();
+            autoRedirectReturningUser();
+        });
+        
+        // Add CSS for slide-in animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(300px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

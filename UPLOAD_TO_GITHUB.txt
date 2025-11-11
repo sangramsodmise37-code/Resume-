@@ -1,0 +1,47 @@
+🚀 GITHUB UPLOAD INSTRUCTIONS
+===============================
+
+After creating your GitHub repository, run these commands:
+
+1. ADD REMOTE REPOSITORY:
+   git remote add origin https://github.com/Developer-Sangram2006/portfolio-template.git
+
+2. PUSH TO GITHUB:
+   git push -u origin main
+
+3. IF THE ABOVE FAILS, TRY:
+   git branch -M main
+   git push -u origin main
+
+4. ENABLE GITHUB PAGES:
+   - Go to your repository on GitHub
+   - Click "Settings" tab
+   - Scroll to "Pages" section
+   - Source: "Deploy from a branch"
+   - Branch: "main"
+   - Folder: "/ (root)"
+   - Click "Save"
+
+5. YOUR LIVE SITE WILL BE AT:
+   https://developer-sangram2006.github.io/portfolio-template/
+
+🎯 WHAT TO DO RIGHT NOW:
+========================
+1. Go to: https://github.com/Developer-Sangram2006
+2. Click "New" repository button
+3. Name it: portfolio-template
+4. Description: A modern, responsive portfolio website template with customizable download feature
+5. Make it Public
+6. Don't initialize with README
+7. Click "Create repository"
+8. Come back here and run the commands above!
+
+✨ YOUR PROJECT IS AMAZING!
+===========================
+- 35+ files ready to upload
+- Complete portfolio system with download feature
+- 6 professional templates
+- Professional documentation
+- GitHub-ready structure
+
+🎉 You're about to publish something really special!
